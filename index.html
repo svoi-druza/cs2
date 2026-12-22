@@ -1372,19 +1372,26 @@
                 </div>
 
                 <div class="tab-content active" id="tab-general">
-                    <div class="field">
-                        <label>⏱ Таймер (секунды)</label>
-                        <input type="number" id="timerInput" placeholder="Например: 3600" min="0">
-                    </div>
-                    <div class="field">
-                        <label>🎥 Ссылка на Twitch-плеер</label>
-                        <input type="text" id="streamUrlInput" placeholder="https://player.twitch.tv/?channel=...">
-                    </div>
-                    <div class="field">
-                        <label>⚠️ Опасная зона</label>
-                        <button class="btn-danger" id="resetTournamentBtn">🗑 Сбросить турнир</button>
-                    </div>
-                </div>
+    <div class="field">
+        <label>⏱ Таймер (секунды)</label>
+        <input type="number" id="timerInput" placeholder="Например: 3600" min="0">
+    </div>
+    <div class="field">
+        <label>🎥 Ссылка на Twitch-плеер</label>
+        <input type="text" id="streamUrlInput" placeholder="https://player.twitch.tv/?channel=...">
+    </div>
+
+    <!-- 👇 ВСТАВЬ СЮДА: -->
+    <div class="field">
+        <label>🔑 GitHub Token (хранится только в твоём браузере)</label>
+        <input type="password" id="githubTokenInput" placeholder="ghp_...">
+    </div>
+
+    <div class="field">
+        <label>⚠️ Опасная зона</label>
+        <button class="btn-danger" id="resetTournamentBtn">🗑 Сбросить турнир</button>
+    </div>
+</div>
 
                 <div class="tab-content" id="tab-matches">
                     <div class="field">
@@ -1438,7 +1445,6 @@
             // ================================================================
             const CONFIG = {
                 GIST_ID: '690ee5152f07fd4e7735a98b471825f2',
-                GIST_TOKEN: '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',
                 GIST_FILE: 'duel-data.json'
             };
 
@@ -1510,7 +1516,7 @@
                     const resp = await fetch(`https://api.github.com/gists/${CONFIG.GIST_ID}`, {
                         method: 'PATCH',
                         headers: {
-                            'Authorization': `Bearer ${CONFIG.GIST_TOKEN}`,
+                            'Authorization': `Bearer ${localStorage.getItem('gh_token') || ''}`,
                             'Accept': 'application/vnd.github+json',
                             'Content-Type': 'application/json'
                         },
@@ -1906,6 +1912,7 @@
                 loginError.textContent = '';
                 timerInput.value = STATE.timer || '';
                 streamUrlInput.value = STATE.streamUrl || '';
+                document.getElementById('githubTokenInput').value = localStorage.getItem('gh_token') || '';
             }
 
             function closeModal() {
